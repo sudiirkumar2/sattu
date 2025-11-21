@@ -1,12 +1,32 @@
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ProductCard } from "@/components/ProductCard";
-import { products } from "@/data/products";
+import { products as fallbackProducts } from "@/data/products";
+import { Product } from "@/types/product";
+import { fetchProducts } from "@/services/api";
 import heroImage from "@/assets/hero-candles.jpg";
 
 const Index = () => {
+  const [products, setProducts] = useState<Product[]>(fallbackProducts);
+  
+  useEffect(() => {
+    const loadProducts = async () => {
+      try {
+        const fetchedProducts = await fetchProducts();
+        if (fetchedProducts.length > 0) {
+          setProducts(fetchedProducts);
+        }
+      } catch (err) {
+        console.error("Failed to load products:", err);
+      }
+    };
+    
+    loadProducts();
+  }, []);
+  
   const featuredProducts = products.slice(0, 3);
 
   return (
@@ -25,10 +45,10 @@ const Index = () => {
           
           <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
             <h1 className="text-5xl md:text-7xl font-serif font-bold mb-6 text-balance">
-              Illuminate Your Space
+              Experience Pure Saffron
             </h1>
             <p className="text-xl md:text-2xl mb-8 text-muted-foreground max-w-2xl mx-auto text-balance">
-              Handcrafted scented candles made with premium natural ingredients
+              Premium saffron sourced from the world's finest organic farms
             </p>
             <Link to="/products">
               <Button size="lg" className="text-lg px-8">
@@ -41,13 +61,13 @@ const Index = () => {
         {/* Featured Products */}
         <section className="container mx-auto px-4 py-20">
           <div className="text-center mb-12">
-            <h2 className="text-4xl font-serif font-bold mb-4">Featured Candles</h2>
+            <h2 className="text-4xl font-serif font-bold mb-4">Featured Products</h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Discover our most beloved scents, carefully crafted to transform your space
+              Discover our premium saffron selection, carefully sourced to elevate your wellness and cuisine
             </p>
           </div>
           
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 md:gap-8 mb-12">
             {featuredProducts.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
@@ -67,21 +87,21 @@ const Index = () => {
           <div className="container mx-auto px-4">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
               <div className="text-center">
-                <h3 className="text-xl font-serif font-semibold mb-3">Natural Ingredients</h3>
+                <h3 className="text-xl font-serif font-semibold mb-3">Pure & Organic</h3>
                 <p className="text-muted-foreground">
-                  Made with 100% natural soy wax and premium essential oils
+                  100% organic saffron, free from additives and artificial coloring
                 </p>
               </div>
               <div className="text-center">
-                <h3 className="text-xl font-serif font-semibold mb-3">Long Burn Time</h3>
+                <h3 className="text-xl font-serif font-semibold mb-3">Lab Tested</h3>
                 <p className="text-muted-foreground">
-                  Each candle burns for 50-65 hours of pure enjoyment
+                  Each batch is rigorously tested for quality, purity, and potency
                 </p>
               </div>
               <div className="text-center">
-                <h3 className="text-xl font-serif font-semibold mb-3">Handcrafted</h3>
+                <h3 className="text-xl font-serif font-semibold mb-3">Hand Harvested</h3>
                 <p className="text-muted-foreground">
-                  Carefully poured and packaged with love in small batches
+                  Carefully picked and processed by skilled artisans
                 </p>
               </div>
             </div>

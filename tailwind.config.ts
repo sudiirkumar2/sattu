@@ -52,9 +52,9 @@ export default {
           foreground: "hsl(var(--card-foreground))",
         },
         cream: "hsl(var(--cream))",
-        sage: "hsl(var(--sage))",
-        terracotta: "hsl(var(--terracotta))",
-        "warm-grey": "hsl(var(--warm-grey))",
+        "saffron-gold": "hsl(var(--saffron-gold))",
+        "saffron-light": "hsl(var(--saffron-light))",
+        "warm-amber": "hsl(var(--warm-amber))",
       },
       borderRadius: {
         lg: "var(--radius)",

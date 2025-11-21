@@ -9,8 +9,11 @@ import { useCart } from "@/context/CartContext";
 import { toast } from "@/hooks/use-toast";
 
 const Checkout = () => {
-  const { items, totalPrice, clearCart } = useCart();
+  const { items, totalPrice, clearCart, discount, appliedCoupon } = useCart();
   const navigate = useNavigate();
+  const shippingFee = 80;
+  const discountAmount = (totalPrice * discount) / 100;
+  const finalTotal = totalPrice - discountAmount + shippingFee;
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
@@ -126,7 +129,7 @@ const Checkout = () => {
                     <span className="text-muted-foreground">
                       {item.name} x {item.quantity}
                     </span>
-                    <span>${(item.price * item.quantity).toFixed(2)}</span>
+                    <span>₹{(item.price * item.quantity).toFixed(2)}</span>
                   </div>
                 ))}
               </div>
@@ -134,15 +137,21 @@ const Checkout = () => {
               <div className="space-y-3 border-t border-border pt-4">
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">Subtotal</span>
-                  <span>${totalPrice.toFixed(2)}</span>
+                  <span>₹{totalPrice.toFixed(2)}</span>
                 </div>
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">Shipping</span>
-                  <span>Free</span>
+                  <span>₹{shippingFee}</span>
                 </div>
+                {discount > 0 && (
+                  <div className="flex justify-between text-sm text-green-600">
+                    <span>Discount ({appliedCoupon} - {discount}%)</span>
+                    <span>-₹{discountAmount.toFixed(2)}</span>
+                  </div>
+                )}
                 <div className="border-t border-border pt-3 flex justify-between font-medium text-lg">
                   <span>Total</span>
-                  <span>${totalPrice.toFixed(2)}</span>
+                  <span>₹{finalTotal.toFixed(2)}</span>
                 </div>
               </div>
             </div>
