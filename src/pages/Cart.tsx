@@ -1,12 +1,57 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { useCart } from "@/context/CartContext";
 import { Trash2 } from "lucide-react";
+import { toast } from "@/hooks/use-toast";
 
 const Cart = () => {
   const { items, removeFromCart, updateQuantity, totalPrice } = useCart();
+  const [couponCode, setCouponCode] = useState("");
+  const [discount, setDiscount] = useState(0);
+  const [appliedCoupon, setAppliedCoupon] = useState("");
+
+  // Dummy coupon codes
+  const validCoupons: Record<string, number> = {
+    "SAVE10": 10,
+    "SAVE20": 20,
+    "WELCOME15": 15,
+  };
+
+  const applyCoupon = () => {
+    const code = couponCode.toUpperCase();
+    if (validCoupons[code]) {
+      const discountPercent = validCoupons[code];
+      setDiscount(discountPercent);
+      setAppliedCoupon(code);
+      toast({
+        title: "Coupon Applied!",
+        description: `You saved ${discountPercent}% on your order`,
+      });
+    } else {
+      toast({
+        title: "Invalid Coupon",
+        description: "Please enter a valid coupon code",
+        variant: "destructive",
+      });
+    }
+  };
+
+  const removeCoupon = () => {
+    setDiscount(0);
+    setAppliedCoupon("");
+    setCouponCode("");
+    toast({
+      title: "Coupon Removed",
+      description: "Coupon code has been removed",
+    });
+  };
+
+  const discountAmount = (totalPrice * discount) / 100;
+  const finalTotal = totalPrice - discountAmount;
 
   if (items.length === 0) {
     return (
@@ -92,10 +137,42 @@ const Cart = () => {
                   <span className="text-muted-foreground">Shipping</span>
                   <span>Free</span>
                 </div>
+                {discount > 0 && (
+                  <div className="flex justify-between text-sm text-green-600">
+                    <span>Discount ({discount}%)</span>
+                    <span>-${discountAmount.toFixed(2)}</span>
+                  </div>
+                )}
                 <div className="border-t border-border pt-3 flex justify-between font-medium text-lg">
                   <span>Total</span>
-                  <span>${totalPrice.toFixed(2)}</span>
+                  <span>${finalTotal.toFixed(2)}</span>
                 </div>
+              </div>
+
+              {/* Coupon Code Section */}
+              <div className="mb-6">
+                <div className="flex gap-2">
+                  <Input
+                    placeholder="Enter coupon code"
+                    value={couponCode}
+                    onChange={(e) => setCouponCode(e.target.value)}
+                    disabled={!!appliedCoupon}
+                  />
+                  {appliedCoupon ? (
+                    <Button variant="outline" onClick={removeCoupon}>
+                      Remove
+                    </Button>
+                  ) : (
+                    <Button variant="outline" onClick={applyCoupon}>
+                      Apply
+                    </Button>
+                  )}
+                </div>
+                {appliedCoupon && (
+                  <p className="text-sm text-green-600 mt-2">
+                    Coupon "{appliedCoupon}" applied
+                  </p>
+                )}
               </div>
 
               <Link to="/checkout">
