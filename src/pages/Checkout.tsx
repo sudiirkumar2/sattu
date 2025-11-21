@@ -18,9 +18,6 @@ const Checkout = () => {
     address: "",
     city: "",
     zipCode: "",
-    cardNumber: "",
-    expiryDate: "",
-    cvv: "",
   });
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -109,45 +106,6 @@ const Checkout = () => {
                     value={formData.zipCode}
                     onChange={(e) => setFormData({...formData, zipCode: e.target.value})}
                   />
-                </div>
-              </div>
-            </div>
-
-            {/* Payment Information */}
-            <div className="border border-border rounded-lg p-6">
-              <h2 className="text-2xl font-serif font-semibold mb-6">Payment Information</h2>
-              <div className="space-y-4">
-                <div>
-                  <Label htmlFor="cardNumber">Card Number</Label>
-                  <Input
-                    id="cardNumber"
-                    placeholder="1234 5678 9012 3456"
-                    required
-                    value={formData.cardNumber}
-                    onChange={(e) => setFormData({...formData, cardNumber: e.target.value})}
-                  />
-                </div>
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <Label htmlFor="expiryDate">Expiry Date</Label>
-                    <Input
-                      id="expiryDate"
-                      placeholder="MM/YY"
-                      required
-                      value={formData.expiryDate}
-                      onChange={(e) => setFormData({...formData, expiryDate: e.target.value})}
-                    />
-                  </div>
-                  <div>
-                    <Label htmlFor="cvv">CVV</Label>
-                    <Input
-                      id="cvv"
-                      placeholder="123"
-                      required
-                      value={formData.cvv}
-                      onChange={(e) => setFormData({...formData, cvv: e.target.value})}
-                    />
-                  </div>
                 </div>
               </div>
             </div>

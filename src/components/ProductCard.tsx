@@ -9,7 +9,10 @@ interface ProductCardProps {
 }
 
 export const ProductCard = ({ product }: ProductCardProps) => {
-  const { addToCart } = useCart();
+  const { addToCart, items, updateQuantity } = useCart();
+  
+  const cartItem = items.find((item) => item.id === product.id);
+  const isInCart = !!cartItem;
 
   return (
     <Card className="group overflow-hidden hover:shadow-lg transition-shadow duration-300">
@@ -31,16 +34,44 @@ export const ProductCard = ({ product }: ProductCardProps) => {
         <p className="text-sm text-muted-foreground mb-4">{product.scent}</p>
         <div className="flex items-center justify-between">
           <span className="text-lg font-medium">${product.price}</span>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={(e) => {
-              e.preventDefault();
-              addToCart(product);
-            }}
-          >
-            Add to Cart
-          </Button>
+          {isInCart ? (
+            <div className="flex items-center border border-border rounded-md">
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={(e) => {
+                  e.preventDefault();
+                  updateQuantity(product.id, cartItem.quantity - 1);
+                }}
+                className="rounded-none h-8 px-3"
+              >
+                -
+              </Button>
+              <span className="px-3 text-sm font-medium">{cartItem.quantity}</span>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={(e) => {
+                  e.preventDefault();
+                  updateQuantity(product.id, cartItem.quantity + 1);
+                }}
+                className="rounded-none h-8 px-3"
+              >
+                +
+              </Button>
+            </div>
+          ) : (
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={(e) => {
+                e.preventDefault();
+                addToCart(product);
+              }}
+            >
+              Add to Cart
+            </Button>
+          )}
         </div>
       </CardContent>
     </Card>
