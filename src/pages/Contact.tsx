@@ -83,7 +83,7 @@ const Contact = () => {
                     <Mail className="h-5 w-5 text-accent mt-1" />
                     <div>
                       <h3 className="font-medium mb-1">Email</h3>
-                      <p className="text-muted-foreground">hello@lumierecandles.com</p>
+                      <p className="text-muted-foreground">hello@serenesaffron.com</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">

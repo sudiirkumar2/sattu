@@ -9,10 +9,8 @@ import { Trash2 } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 
 const Cart = () => {
-  const { items, removeFromCart, updateQuantity, totalPrice } = useCart();
+  const { items, removeFromCart, updateQuantity, totalPrice, discount, appliedCoupon, setDiscount, setAppliedCoupon } = useCart();
   const [couponCode, setCouponCode] = useState("");
-  const [discount, setDiscount] = useState(0);
-  const [appliedCoupon, setAppliedCoupon] = useState("");
 
   // Dummy coupon codes
   const validCoupons: Record<string, number> = {
@@ -89,7 +87,7 @@ const Cart = () => {
                 <div className="flex-1">
                   <h3 className="font-serif text-lg mb-1">{item.name}</h3>
                   <p className="text-sm text-muted-foreground mb-2">{item.scent}</p>
-                  <p className="font-medium">${item.price}</p>
+                  <p className="font-medium">₹{item.price}</p>
                 </div>
                 <div className="flex flex-col items-end justify-between">
                   <Button
@@ -131,21 +129,21 @@ const Cart = () => {
               <div className="space-y-3 mb-6">
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">Subtotal</span>
-                  <span>${totalPrice.toFixed(2)}</span>
+                  <span>₹{totalPrice.toFixed(2)}</span>
                 </div>
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">Shipping</span>
-                  <span>Free</span>
+                  <span>₹80</span>
                 </div>
                 {discount > 0 && (
                   <div className="flex justify-between text-sm text-green-600">
                     <span>Discount ({discount}%)</span>
-                    <span>-${discountAmount.toFixed(2)}</span>
+                    <span>-₹{discountAmount.toFixed(2)}</span>
                   </div>
                 )}
                 <div className="border-t border-border pt-3 flex justify-between font-medium text-lg">
                   <span>Total</span>
-                  <span>${finalTotal.toFixed(2)}</span>
+                  <span>₹{(finalTotal + 80).toFixed(2)}</span>
                 </div>
               </div>
 
